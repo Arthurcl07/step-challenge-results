@@ -33,6 +33,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:c
 .navb{display:flex;gap:8px}
 .btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--gold);color:#1f1b3a;font-weight:800;font-family:Archivo,Inter,sans-serif;font-size:16px;white-space:nowrap}
 .btn.ghost{background:#ffffff1a;color:var(--ink)}
+#next.wait{opacity:.45}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #snd{min-width:44px;padding:12px 14px}
 </style>
@@ -266,20 +267,25 @@ $('dots').innerHTML=scenes.map(()=>'<i></i>').join('');
 const dots=[...$('dots').children];
 function show(i){i=Math.max(0,Math.min(scenes.length-1,i));scenes[cur].classList.remove('on');cur=i;scenes[cur].classList.add('on');dots.forEach((d,k)=>d.classList.toggle('on',k===cur));$('next').textContent=cur===scenes.length-1?'End':'Next ›';enter(cur)}
 /* each scene may have inner steps; next() advances inside it first */
-const steps={};
-function next(){const s=steps[cur];if(s&&s()) return;if(cur<scenes.length-1){blip(520);show(cur+1)}}
+const steps={};let lockUntil=0;
+const lock=ms=>{if(reduce)return;lockUntil=Math.max(lockUntil,performance.now()+ms);$('next').classList.add('wait');setTimeout(()=>{if(performance.now()>=lockUntil)$('next').classList.remove('wait')},ms+30)};
+function next(){if(performance.now()<lockUntil)return;if(cur===0){audio();blip(880);show(1);return}const s=steps[cur];if(s&&s()) return;if(cur<scenes.length-1){blip(520);show(cur+1)}}
 $('next').onclick=e=>{e.stopPropagation();next()};
 $('prev').onclick=e=>{e.stopPropagation();show(cur-1)};
 $('snd').onclick=e=>{e.stopPropagation();sound=!sound;$('snd').textContent=sound?'🔊':'🔇';if(sound)audio()};
-$('start').onclick=e=>{e.stopPropagation();audio();blip(880);show(1)};
+$('start').onclick=e=>{e.stopPropagation();next()};
 $('again').onclick=e=>{e.stopPropagation();location.reload()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}if(e.key==='ArrowLeft')show(cur-1)});
-document.addEventListener('click',e=>{if(e.target.closest('nav,button,#env'))return;if(cur>0)next()});
+document.addEventListener('click',e=>{if(e.target.closest('nav,button'))return;next()});
 
 /* pegadas da abertura */
 $('feet').innerHTML=Array.from({length:10},(_,i)=>`<span style="left:${4+i*9.5}%;top:${i%2?44:14}px;animation-delay:${i*.35}s;transform:rotate(90deg)">👣</span>`).join('');
 
 function enter(i){
+ if(i===1&&!done[1])lock(3400);
+ if(i===2&&!done[2])lock(9100);
+ if(i===6&&!done[6])lock(6200);
+ if(i===7&&!done[7])lock(2400);
  if(i===1&&!done[1]){done[1]=1;const end=4337390,t0=performance.now(),D=reduce?1:3200;
   const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);$('odo').textContent=fmt(end*e);if(k<1)requestAnimationFrame(tick);else{boom();confetti(90,['#f5c518','#ff5c9a','#ffffff'])}};requestAnimationFrame(tick);
   setTimeout(()=>{const p=Math.min(100,3253/3000*100);$('tfill').style.width='100%';$('twalk').style.left='100%';$('kmtxt').style.opacity=1},80)}
@@ -310,15 +316,15 @@ const PL=[
 const placeHTML=([n,t,txt])=>`<div class="place" style="border-color:${C[t]}"><div class="pos" style="color:${C[t]}">${["","1st","2nd","3rd","4th","5th"][n]}</div><div><h3 style="color:${C[t]}">Team ${EN[t]} <span class="pts">· ${fmt(total(t))}</span></h3><small>${MEM[t]}</small><p>${txt}</p></div></div>`;
 $('p345').innerHTML=PL.slice(0,3).map(placeHTML).join('');$('p2').innerHTML=placeHTML(PL[3]);
 let rev=0;const cards=[...$('p345').children];
-steps[3]=()=>{if(rev<3){cards[rev].classList.add('in');boom();rev++;$('h345').textContent=rev<3?'Tap for the next one':'Tap to continue';return true}return false};
-let rev2=0;steps[4]=()=>{if(!rev2){rev2=1;drumroll(1.4);setTimeout(()=>{$('p2').firstChild.classList.add('in');boom();$('h2').textContent='Tap to continue'},1400);return true}return false};
+steps[3]=()=>{if(rev<3){lock(650);cards[rev].classList.add('in');boom();rev++;$('h345').textContent=rev<3?'Tap for the next one':'Tap to continue';return true}return false};
+let rev2=0;steps[4]=()=>{if(!rev2){rev2=1;lock(2000);drumroll(1.4);setTimeout(()=>{$('p2').firstChild.classList.add('in');boom();$('h2').textContent='Tap to continue'},1400);return true}return false};
 
 /* ---------- envelope ---------- */
 let opened=0;
-function openEnv(){if(opened)return;opened=1;const env=$('env');$('eh').textContent='…';env.classList.add('shake');drumroll(3);
+function openEnv(){if(opened)return;opened=1;lock(5300);const env=$('env');$('eh').textContent='…';env.classList.add('shake');drumroll(3);
  setTimeout(()=>{env.classList.remove('shake');env.classList.add('open');boom()},3000);
  setTimeout(()=>{env.style.display='none';$('eh').style.display='none';$('ck').textContent='2026 Champion';$('ch').style.display='none';$('champ').classList.add('in');fanfare();confetti(320);setTimeout(()=>confetti(200),900);setTimeout(()=>confetti(200),1900)},4300)}
-$('env').onclick=openEnv;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}};
+
 steps[5]=()=>{if(!opened){openEnv();return true}return false};
 
 /* ---------- duelo individual + pódio ---------- */
