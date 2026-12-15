@@ -106,7 +106,8 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:c
 .place{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg2);border-radius:14px;padding:16px 18px;margin:0 0 12px;border-left:8px solid;opacity:0;transform:scale(1.25) translateY(-10px)}
 .place.in{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes slam{to{opacity:1;transform:none}}
-.place .pos{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:44px;width:70px;flex:none}
+.place .pos{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:40px;min-width:96px;padding-right:10px;flex:none;white-space:nowrap}
+@media(max-width:420px){.place .pos{font-size:32px;min-width:76px}}
 .place h3{margin:0;font-family:Archivo,Inter,sans-serif;font-size:22px}
 .place .pts{color:var(--ink);font-weight:700}
 .place p{margin:4px 0 0;color:#d6d2f0;font-size:14px;line-height:1.45}
