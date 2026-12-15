@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final results · GIA Step Challenge 2026</title>
+<meta name="claude:search" content="Animated final results page for a team step challenge. The viewer steps through scenes: the total step count, a week-by-week bar race, a countdown from 5th to 1st place with an envelope, drumroll and confetti, the individual podium and special awards. Dark awards-show look in the team colors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14112b;--bg2:#1f1b3a;--ink:#f4f2ff;--mute:#a9a3cf;--gold:#f5c518;--roxa:#8b52f0;--amarela:#e8a900;--verde:#22a447;--azul:#1e6fe8;--laranja:#f07a1a;--pink:#ff5c9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#2a2350 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 18px 96px;text-align:center;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .6s,transform .6s,visibility 0s .6s;overflow-y:auto}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform .6s}
+.wrap{width:100%;max-width:760px;margin:auto}
+.kick{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:10px}
+.sub{color:var(--mute);font-size:16px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,8,25,.92) 40%)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:4px;background:#ffffff33;transition:.3s}
+.dots i.on{background:var(--gold);width:22px}
+.navb{display:flex;gap:8px}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--gold);color:#1f1b3a;font-weight:800;font-family:Archivo,Inter,sans-serif;font-size:16px;white-space:nowrap}
+.btn.ghost{background:#ffffff1a;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#snd{min-width:44px;padding:12px 14px}
+</style>
+<canvas id="confetti"></canvas>
+
+<!-- 0 intro -->
+<style>
+.feet{position:relative;height:90px;margin:28px auto 0;max-width:520px;overflow:hidden}
+.feet span{position:absolute;font-size:26px;opacity:0;animation:step 4.2s infinite}
+@keyframes step{0%{opacity:0}8%{opacity:1}60%{opacity:.9}100%{opacity:0}}
+.title{font-size:clamp(40px,9vw,76px);font-weight:900}
+.title b{color:var(--gold)}
+.teams{display:flex;justify-content:center;gap:10px;margin:22px 0 0}
+.teams i{width:18px;height:18px;border-radius:9px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<section class="scene on" data-s="0">
+ <div class="wrap">
+  <div class="kick">GIA Step Challenge 2026</div>
+  <h1 class="title">Final<br><b>results</b></h1>
+  <div class="teams"><i style="background:var(--azul)"></i><i style="background:var(--verde);animation-delay:.15s"></i><i style="background:var(--laranja);animation-delay:.3s"></i><i style="background:var(--roxa);animation-delay:.45s"></i><i style="background:var(--amarela);animation-delay:.6s"></i></div>
+  <p class="sub">7 weeks · 15 people · 5 teams · Oct 26 to Dec 14</p>
+  <div class="feet" id="feet"></div>
+  <button class="btn" id="start" style="margin-top:18px;font-size:18px;padding:16px 30px">Start the reveal</button>
+  <p class="sub" style="font-size:13px">Turn the sound on 🔊 · tap the screen or use the arrow keys</p>
+ </div>
+</section>
+
+<!-- 1 total -->
+<style>
+.odo{font-size:clamp(52px,14vw,120px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.trip{margin:34px auto 0;max-width:560px;text-align:left}
+.trip .line{position:relative;height:8px;border-radius:4px;background:#ffffff1f;margin:14px 0 8px}
+.trip .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width 3.2s cubic-bezier(.3,.7,.3,1)}
+.trip .walker{position:absolute;top:-24px;left:0;font-size:24px;transform:translateX(-50%);transition:left 3.2s cubic-bezier(.3,.7,.3,1)}
+.trip .ends{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+</style>
+<section class="scene" data-s="1">
+ <div class="wrap">
+  <div class="kick">Together, we walked</div>
+  <div class="odo big" id="odo">0</div>
+  <p class="sub" style="font-size:18px">steps by all 15 of us</p>
+  <div class="trip">
+   <div class="line"><div class="fill" id="tfill"></div><div class="walker" id="twalk">🚶</div></div>
+   <div class="ends"><span>Chicago</span><span>Los Angeles (≈ 2,000 mi by car)</span></div>
+   <p class="sub" id="kmtxt" style="text-align:center;opacity:0;transition:opacity .6s 2.8s">≈ <b style="color:var(--ink)">2,021 miles</b>: enough to drive from Chicago to LA, with road to spare.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 2 corrida -->
+<style>
+.race{position:relative;margin:22px auto 0;max-width:640px;height:300px;text-align:left}
+.row{position:absolute;left:0;right:0;height:50px;transition:transform .5s ease}
+.row .nm{font-weight:700;font-size:14px;margin-bottom:4px}
+.row .bar{height:26px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:700;font-size:13px;color:#fff;font-variant-numeric:tabular-nums;min-width:70px}
+.wk{font-size:clamp(36px,8vw,56px);font-weight:900;color:#ffffff22;position:absolute;right:0;bottom:-6px}
+</style>
+<section class="scene" data-s="2">
+ <div class="wrap">
+  <div class="kick">The race, week by week</div>
+  <h2 style="font-size:clamp(28px,6vw,42px)">How we got here</h2>
+  <div class="race" id="race"><div class="wk big" id="wk">W1</div></div>
+  <p class="sub" id="racecap">&nbsp;</p>
+ </div>
+</section>
+
+<!-- 3 contagem 5-3 -->
+<style>
+.place{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg2);border-radius:14px;padding:16px 18px;margin:0 0 12px;border-left:8px solid;opacity:0;transform:scale(1.25) translateY(-10px)}
+.place.in{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes slam{to{opacity:1;transform:none}}
+.place .pos{font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:44px;width:70px;flex:none}
+.place h3{margin:0;font-family:Archivo,Inter,sans-serif;font-size:22px}
+.place .pts{color:var(--ink);font-weight:700}
+.place p{margin:4px 0 0;color:#d6d2f0;font-size:14px;line-height:1.45}
+.place small{color:var(--mute)}
+.hint{color:var(--mute);font-size:14px;margin-top:6px}
+</style>
+<section class="scene" data-s="3">
+ <div class="wrap">
+  <div class="kick">Countdown</div>
+  <h2 style="font-size:clamp(28px,6vw,42px);margin-bottom:20px">5th to 3rd</h2>
+  <div id="p345"></div>
+  <p class="hint" id="h345">Tap to reveal</p>
+ </div>
+</section>
+
+<!-- 4 segundo -->
+<section class="scene" data-s="4">
+ <div class="wrap">
+  <div class="kick">Only two left…</div>
+  <h2 style="font-size:clamp(28px,6vw,42px);margin-bottom:20px">The runner-up is</h2>
+  <div id="p2"></div>
+  <p class="hint" id="h2">Tap to reveal</p>
+ </div>
+</section>
+
+<!-- 5 campeã -->
+<style>
+.env{position:relative;width:min(320px,80vw);aspect-ratio:3/2;margin:26px auto 10px;cursor:pointer}
+.env .back,.env .flap,.env .front{position:absolute;inset:0;border-radius:10px}
+.env .back{background:#d9c38a}
+.env .front{background:linear-gradient(160deg,#f2e2b0,#e1c98a);clip-path:polygon(0 30%,50% 65%,100% 30%,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#5b4a1e;font-weight:700;font-size:14px}
+.env .flap{background:#e8d39c;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:2}
+.env .seal{position:absolute;left:50%;top:52%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#c0392b;z-index:3;display:grid;place-items:center;color:#fff;font-weight:900;font-family:Archivo,Inter,sans-serif;box-shadow:0 2px 6px #0006;transition:opacity .3s}
+.env.shake{animation:shake .12s infinite}
+@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.card{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:#fff;border-radius:8px;z-index:1;display:grid;place-items:center;color:var(--roxa);font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:26px;opacity:0;transition:transform .8s .5s,opacity .2s .4s}
+.env.open .card{transform:translateY(-70%);opacity:1}
+.champ{display:none}
+.champ.in{display:block;animation:pop .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.champ .name{font-size:clamp(54px,15vw,120px);font-weight:900;color:#fff;text-shadow:0 0 40px var(--roxa),0 0 80px var(--roxa)}
+.champ .who{font-size:18px;margin-top:8px}
+.champ .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.champ .facts span{background:#ffffff14;border-radius:999px;padding:8px 14px;font-size:14px}
+.champ .prize{margin-top:16px;color:var(--gold);font-weight:800;font-family:Archivo,Inter,sans-serif;font-size:20px}
+</style>
+<section class="scene" data-s="5" style="background:radial-gradient(80% 60% at 50% 40%,#3b2380,transparent)">
+ <div class="wrap">
+  <div class="kick" id="ck">The envelope, please</div>
+  <h2 id="ch" style="font-size:clamp(26px,6vw,40px)">The 2026 champion is…</h2>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+   <div class="back"></div><div class="card">PURPLE</div><div class="front">GIA Step Challenge</div><div class="flap"></div><div class="seal">G</div>
+  </div>
+  <p class="hint" id="eh">Tap the envelope</p>
+  <div class="champ" id="champ">
+   <div class="big name">TEAM PURPLE</div>
+   <div class="who">Gabriel Temístocles · Isis · Fabiana</div>
+   <div class="facts"><span><b>1,219,038</b> steps</span><span>won <b>all 7 weeks</b></span><span><b>244,513</b> ahead of 2nd</span></div>
+   <div class="prize">R$100 for each member 🏆</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 individual -->
+<style>
+#duel{width:100%;max-width:620px;height:210px;margin:10px auto 0;display:block}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:18px auto 0;max-width:520px;height:250px}
+.pod > div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.pod .lbl{opacity:0;transition:opacity .5s;margin-bottom:8px}
+.pod .lbl b{display:block;font-family:Archivo,Inter,sans-serif;font-size:18px}
+.pod .lbl small{color:var(--mute)}
+.pod .step{width:100%;height:0;border-radius:10px 10px 0 0;display:flex;justify-content:center;padding-top:8px;font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:36px;color:#fff;transition:height .9s cubic-bezier(.2,1.2,.4,1)}
+.pod.in .lbl{opacity:1}
+</style>
+<section class="scene" data-s="6">
+ <div class="wrap">
+  <div class="kick">Individual</div>
+  <h2 style="font-size:clamp(26px,6vw,40px)">The final-week comeback</h2>
+  <p class="sub" style="margin-top:8px">Gabriel T. started Dec 7 <b style="color:var(--ink)">37,049 steps behind</b> Pedro.</p>
+  <svg id="duel" aria-label="Running totals for Gabriel T. and Pedro, day by day in the final week"></svg>
+  <div class="pod" id="pod"></div>
+ </div>
+</section>
+
+<!-- 7 oscar -->
+<style>
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px;text-align:left}
+.aw div{background:var(--bg2);border-radius:14px;padding:16px;border-top:5px solid;opacity:0;transform:rotateY(80deg);transition:opacity .5s,transform .6s}
+.aw div.in{opacity:1;transform:none}
+.aw b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px;margin-bottom:2px}
+.aw em{font-style:normal;color:var(--gold);font-weight:700;font-size:13px}
+.aw p{margin:6px 0 0;font-size:14px;color:#d6d2f0;line-height:1.45}
+</style>
+<section class="scene" data-s="7">
+ <div class="wrap" style="max-width:900px">
+  <div class="kick">And the Step Oscar goes to…</div>
+  <h2 style="font-size:clamp(26px,6vw,40px)">Special awards</h2>
+  <div class="aw" id="aw"></div>
+ </div>
+</section>
+
+<!-- 8 final -->
+<style>
+.fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px;text-align:left}
+.fin h3{font-family:Archivo,Inter,sans-serif;margin:0 0 8px;font-size:18px}
+.li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff12;font-size:14px}
+.li .n{width:26px;color:var(--mute);font-variant-numeric:tabular-nums}
+.li .d{width:10px;height:10px;border-radius:5px;flex:none}
+.li .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<section class="scene" data-s="8">
+ <div class="wrap" style="max-width:900px">
+  <div class="kick">Game over</div>
+  <h2 style="font-size:clamp(30px,7vw,48px)">Congrats, Purple!</h2>
+  <p class="sub">And thanks to everyone who joined in and walked more over these 7 weeks.</p>
+  <div class="fin"><div><h3>Teams</h3><div id="lt"></div></div><div><h3>Individual</h3><div id="lp"></div></div></div>
+  <p class="sub" style="font-size:12px;margin-top:16px">Source: "GIA SA Competição de Passos" spreadsheet, entries through Dec 15. Week 7 had 8 days (Dec 7–14); days with no entry count as 0.</p>
+  <button class="btn ghost" id="again" style="margin-top:10px">Watch again</button>
+ </div>
+</section>
+
+<nav><div class="dots" id="dots"></div><div class="navb"><button class="btn ghost" id="snd" aria-label="Sound">🔊</button><button class="btn ghost" id="prev" aria-label="Back">‹</button><button class="btn" id="next">Next ›</button></div></nav>
+
+<script>
+{
+const C={Roxa:'#8b52f0',Amarela:'#e8a900',Verde:'#22a447',Azul:'#1e6fe8',Laranja:'#f07a1a'};
+const WEEKS={Roxa:[171008,164897,165038,171721,184588,157634,204152],Amarela:[115339,148628,136243,156031,142156,126873,149255],Verde:[83398,94926,85827,113919,116235,103868,157863],Azul:[125189,113860,133419,98361,112454,98991,66457],Laranja:[93025,102618,55156,78306,112660,90525,106770]};
+const MEM={Roxa:'Gabriel T. · Isis · Fabiana',Amarela:'Pedro · Kim · Luiz',Verde:'Bruno · Victor · Gabriel M.',Azul:'Juliana · Caio · Patricia',Laranja:'Natasha · Arthur · Camila'};
+const EN={Roxa:'Purple',Amarela:'Yellow',Verde:'Green',Azul:'Blue',Laranja:'Orange'};
+const PEOPLE=[['Gabriel Temístocles','Roxa',552161],['Pedro','Amarela',490597],['Bruno','Verde',417797],['Isis','Roxa',403670],['Patricia','Azul',322186],['Arthur','Laranja',273685],['Kim','Amarela',266588],['Fabiana','Roxa',263207],['Camila','Laranja',240414],['Juliana','Azul',234444],['Luiz','Amarela',217340],['Caio','Azul',192101],['Gabriel Medeiros','Verde',184091],['Victor','Verde',154148],['Natasha','Laranja',124961]];
+const GT=[15549,15467,14567,15125,15039,9131,25011,11222], PE=[3653,4813,4911,3834,5287,0,0,0], DAYS=['07','08','09','10','11','12','13','14'];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const total=t=>WEEKS[t].reduce((a,b)=>a+b,0);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- som (Web Audio, sintetizado) ---------- */
+let ac=null, sound=true;
+const audio=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac};
+function noise(dur){const a=audio();const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
+function hit(t,vol,dur,freq){const a=ac;const s=noise(dur);const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;const g=a.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(a.destination);s.start(t);s.stop(t+dur)}
+function drumroll(sec){if(!sound||!audio())return;const t0=ac.currentTime;for(let t=0;t<sec;t+=0.045){const v=.12+.5*(t/sec);hit(t0+t,v,.09,1800)}}
+function boom(){if(!sound||!audio())return;const t=ac.currentTime;hit(t,1,1.6,5000);hit(t,.9,.5,120);const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.4);g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)}
+function fanfare(){if(!sound||!audio())return;const t=ac.currentTime+.15;[[523,0,.18],[659,.18,.18],[784,.36,.18],[1047,.54,.7],[784,.54,.7],[659,.54,.7]].forEach(([f,s,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(.18,t+s+.02);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(g).connect(ac.destination);o.start(t+s);o.stop(t+s+d+.05)})}
+function blip(f=660){if(!sound||!audio())return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.16)}
+
+/* ---------- confete ---------- */
+const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}size();addEventListener('resize',size);
+function confetti(n=220,cols=['#8b52f0','#f5c518','#ffffff','#ff5c9a','#b48cff']){if(reduce)return;const W=cv.width,H=cv.height;for(let i=0;i<n;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*28*devicePixelRatio,vy:(-Math.random()*26-8)*devicePixelRatio,r:(4+Math.random()*6)*devicePixelRatio,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+40&&p.life<400);for(const p of parts){p.life++;p.vy+=.55*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2.5,p.r*2,p.r/1.25);cx.restore()}raf=parts.length?requestAnimationFrame(loop):0}
+
+/* ---------- cenas ---------- */
+const scenes=[...document.querySelectorAll('.scene')];let cur=0;const done={};
+$('dots').innerHTML=scenes.map(()=>'<i></i>').join('');
+const dots=[...$('dots').children];
+function show(i){i=Math.max(0,Math.min(scenes.length-1,i));scenes[cur].classList.remove('on');cur=i;scenes[cur].classList.add('on');dots.forEach((d,k)=>d.classList.toggle('on',k===cur));$('next').textContent=cur===scenes.length-1?'End':'Next ›';enter(cur)}
+/* each scene may have inner steps; next() advances inside it first */
+const steps={};
+function next(){const s=steps[cur];if(s&&s()) return;if(cur<scenes.length-1){blip(520);show(cur+1)}}
+$('next').onclick=e=>{e.stopPropagation();next()};
+$('prev').onclick=e=>{e.stopPropagation();show(cur-1)};
+$('snd').onclick=e=>{e.stopPropagation();sound=!sound;$('snd').textContent=sound?'🔊':'🔇';if(sound)audio()};
+$('start').onclick=e=>{e.stopPropagation();audio();blip(880);show(1)};
+$('again').onclick=e=>{e.stopPropagation();location.reload()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('click',e=>{if(e.target.closest('nav,button,#env'))return;if(cur>0)next()});
+
+/* pegadas da abertura */
+$('feet').innerHTML=Array.from({length:10},(_,i)=>`<span style="left:${4+i*9.5}%;top:${i%2?44:14}px;animation-delay:${i*.35}s;transform:rotate(90deg)">👣</span>`).join('');
+
+function enter(i){
+ if(i===1&&!done[1]){done[1]=1;const end=4337390,t0=performance.now(),D=reduce?1:3200;
+  const tick=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);$('odo').textContent=fmt(end*e);if(k<1)requestAnimationFrame(tick);else{boom();confetti(90,['#f5c518','#ff5c9a','#ffffff'])}};requestAnimationFrame(tick);
+  setTimeout(()=>{const p=Math.min(100,3253/3000*100);$('tfill').style.width='100%';$('twalk').style.left='100%';$('kmtxt').style.opacity=1},80)}
+ if(i===2&&!done[2]){done[2]=1;race()}
+ if(i===6&&!done[6]){done[6]=1;duel()}
+ if(i===7&&!done[7]){done[7]=1;awards()}
+}
+
+/* ---------- corrida de barras ---------- */
+function race(){const box=$('race'),T=Object.keys(WEEKS);
+ box.insertAdjacentHTML('beforeend',T.map(t=>`<div class="row" id="r-${t}"><div class="nm" style="color:${C[t]}">${EN[t]}</div><div class="bar" style="background:${C[t]};width:0"></div></div>`).join(''));
+ const D=reduce?10:9000,t0=performance.now();
+ const caps=['Purple takes the lead and never lets go','Yellow passes Blue and moves into 2nd','Blue holding on in 3rd…','Green starts closing in','…','Green gets close to Blue','Final week: Green passes Blue on the very last day!'];
+ const frame=t=>{const k=Math.min(1,(t-t0)/D),w=k*7,wi=Math.min(6,Math.floor(w)),fr=w-Math.floor(w);
+  const val={};for(const tm of T){let s=0;for(let j=0;j<7;j++)s+=WEEKS[tm][j]*Math.max(0,Math.min(1,w-j));val[tm]=s}
+  const mx=Math.max(...Object.values(val))||1;const ord=[...T].sort((a,b)=>val[b]-val[a]);
+  ord.forEach((tm,r)=>{const el=$('r-'+tm);el.style.transform=`translateY(${r*58}px)`;const b=el.lastChild;b.style.width=(val[tm]/mx*100)+'%';b.textContent=fmt(val[tm])});
+  $('wk').textContent='W'+(wi+1);$('racecap').textContent=k<1?caps[wi]:'Final standings: Purple, Yellow, Green, Blue and Orange';
+  if(k<1)requestAnimationFrame(frame);else blip(990)};
+ requestAnimationFrame(frame)}
+
+/* ---------- contagem regressiva ---------- */
+const PL=[
+ [5,'Laranja',`Finished strong with 106,770 in the final week, ahead of Blue. Camila went from about 18,000 in week 1 to 43,251 in week 7.`],
+ [4,'Azul',`Held 3rd place from week 2 until the very last day, then lost the podium on Monday, Dec 14, by just <b>7,305 steps</b>.`],
+ [3,'Verde',`<b>Last-day comeback!</b> Started the final week 84,101 behind Blue, posted 157,863 and passed them on Monday, Dec 14.`],
+ [2,'Amarela',`In 2nd since week 2. Pedro carried the team all challenge long; in the final week, Kim and Luiz added 126,757.`]];
+const placeHTML=([n,t,txt])=>`<div class="place" style="border-color:${C[t]}"><div class="pos" style="color:${C[t]}">${["","1st","2nd","3rd","4th","5th"][n]}</div><div><h3 style="color:${C[t]}">Team ${EN[t]} <span class="pts">· ${fmt(total(t))}</span></h3><small>${MEM[t]}</small><p>${txt}</p></div></div>`;
+$('p345').innerHTML=PL.slice(0,3).map(placeHTML).join('');$('p2').innerHTML=placeHTML(PL[3]);
+let rev=0;const cards=[...$('p345').children];
+steps[3]=()=>{if(rev<3){cards[rev].classList.add('in');boom();rev++;$('h345').textContent=rev<3?'Tap for the next one':'Tap to continue';return true}return false};
+let rev2=0;steps[4]=()=>{if(!rev2){rev2=1;drumroll(1.4);setTimeout(()=>{$('p2').firstChild.classList.add('in');boom();$('h2').textContent='Tap to continue'},1400);return true}return false};
+
+/* ---------- envelope ---------- */
+let opened=0;
+function openEnv(){if(opened)return;opened=1;const env=$('env');$('eh').textContent='…';env.classList.add('shake');drumroll(3);
+ setTimeout(()=>{env.classList.remove('shake');env.classList.add('open');boom()},3000);
+ setTimeout(()=>{env.style.display='none';$('eh').style.display='none';$('ck').textContent='2026 Champion';$('ch').style.display='none';$('champ').classList.add('in');fanfare();confetti(320);setTimeout(()=>confetti(200),900);setTimeout(()=>confetti(200),1900)},4300)}
+$('env').onclick=openEnv;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}};
+steps[5]=()=>{if(!opened){openEnv();return true}return false};
+
+/* ---------- duelo individual + pódio ---------- */
+function duel(){const svg=$('duel'),W=svg.clientWidth||600,H=210,pad=34;
+ let g=431050,p=468099;const gs=[g],ps=[p];GT.forEach((v,i)=>{g+=v;p+=PE[i];gs.push(g);ps.push(p)});
+ const lo=Math.min(...gs,...ps),hi=Math.max(...gs,...ps);const X=i=>pad+i*(W-pad*2)/8,Y=v=>H-26-(v-lo)/(hi-lo)*(H-60);
+ const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+ const lab=['06']. concat(DAYS).map((d,i)=>`<text x="${X(i)}" y="${H-6}" fill="#a9a3cf" font-size="11" text-anchor="middle">12/${d}</text>`).join('');
+ let cross=0;for(let i=1;i<gs.length;i++)if(gs[i]>ps[i]){cross=i;break}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`${lab}<path d="${path(ps)}" fill="none" stroke="${C.Amarela}" stroke-width="4" stroke-linecap="round" class="ln"/><path d="${path(gs)}" fill="none" stroke="${C.Roxa}" stroke-width="4" stroke-linecap="round" class="ln"/>
+ <text x="${X(8)-4}" y="${Y(ps[8])+18}" fill="${C.Amarela}" font-size="13" font-weight="700" text-anchor="end">Pedro ${fmt(ps[8])}</text>
+ <text x="${X(8)-4}" y="${Y(gs[8])-10}" fill="#c9a8ff" font-size="13" font-weight="700" text-anchor="end">Gabriel T. ${fmt(gs[8])}</text>
+ <g id="vx" opacity="0"><circle cx="${X(cross)}" cy="${Y(gs[cross])}" r="8" fill="#f5c518"/><text x="${X(cross)}" y="${Y(gs[cross])-16}" fill="#f5c518" font-size="14" font-weight="800" text-anchor="middle">Comeback! Dec ${+DAYS[cross-1]}</text></g>`;
+ svg.querySelectorAll('.ln').forEach(l=>{const L=l.getTotalLength();l.style.strokeDasharray=L;l.style.strokeDashoffset=L;l.getBoundingClientRect();l.style.transition='stroke-dashoffset 3s ease-in-out';l.style.strokeDashoffset=0});
+ setTimeout(()=>{$('vx').style.transition='opacity .4s';$('vx').setAttribute('opacity',1);blip(1200)},1700);
+ const pod=[[2,'Pedro','Amarela',490597,150],[1,'Gabriel T.','Roxa',552161,210],[3,'Bruno','Verde',417797,110]];
+ $('pod').innerHTML=pod.map(([n,nm,t,v])=>`<div><div class="lbl" data-n="${n}"><span style="font-size:30px">${['','🥇','🥈','🥉'][n]}</span><b style="color:${t==='Roxa'?'#c9a8ff':C[t]}">${nm}</b><small>${fmt(v)}</small></div><div class="step" data-n="${n}" style="background:${C[t]}">${n}</div></div>`).join('');
+ [3,2,1].forEach((n,k)=>setTimeout(()=>{const d=pod.find(x=>x[0]===n);$('pod').querySelector(`.step[data-n="${n}"]`).style.height=Math.round(d[4]*0.8)+'px';$('pod').querySelector(`.lbl[data-n="${n}"]`).style.opacity=1;n===1?(boom(),confetti(160)):blip(700+k*150)},3400+k*900))}
+
+/* ---------- Oscar ---------- */
+const AW=[
+ ['Step machine','Gabriel Temístocles','Roxa','552,161 steps, 30 days of 10,000+ and all 50 days logged. Posted 121,111 in the final week, the biggest individual week of the challenge.'],
+ ['Comeback of the year','Team Green','Verde','Last after week 1. In the final week they erased an 84,101-step gap to Blue and grabbed the podium on the last day.'],
+ ['Golden hat-trick','Kim','Amarela','23,058, 21,665 and 17,289 from Dec 10 to 12: 62,012 in 3 days. Climbed from 10th to 7th.'],
+ ['Final sprint','Luiz','Amarela','56,163 in the final week, 2.6 times week 6, with 17,241 on Saturday and 14,351 on Sunday.'],
+ ['Record day','Saturday, Dec 12','Azul','125,084 steps by the group, a new single-day record. Sunday, Dec 13, also beat the old mark (122,885).'],
+ ['Couch Monday','Dec 7','Laranja','51,177 steps, the slowest day of the challenge. Five days later came the best one.']];
+$('aw').innerHTML=AW.map(([a,w,t,txt])=>`<div style="border-color:${C[t]}"><em>${a}</em><b>${w}</b><p>${txt}</p></div>`).join('');
+function awards(){[...$('aw').children].forEach((d,k)=>setTimeout(()=>{d.classList.add('in');blip(600+k*80)},250+k*350))}
+
+/* ---------- final ---------- */
+$('lt').innerHTML=Object.keys(WEEKS).sort((a,b)=>total(b)-total(a)).map((t,i)=>`<div class="li"><span class="n">${i+1}</span><span class="d" style="background:${C[t]}"></span>${EN[t]}<span class="v">${fmt(total(t))}</span></div>`).join('');
+$('lp').innerHTML=PEOPLE.map(([n,t,v],i)=>`<div class="li"><span class="n">${i+1}</span><span class="d" style="background:${C[t]}"></span>${n}<span class="v">${fmt(v)}</span></div>`).join('');
+show(0);
+}
+</script>
+</body>
+</html>
